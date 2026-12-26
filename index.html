@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InteractUp stage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A redesign concept for InteractUp: step on stage, speak for 30 seconds, and find the circle that suits you.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a0a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238f1230'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23ffc629'/%3E%3Cpath d='M13 19h6l-1.500 9h-3z' fill='%23fff1dc'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="concept">Redesign concept for the InteractUp Nexus hackathon. The official site is <a data-link="site" href="#">interactup.in</a>.</p>
+<header>
+  <a class="logo" href="#hero">InteractUp</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#circles">Find a circle</a><a href="#compete">Compete</a><a href="#partners" data-goto="college">For colleges</a><a href="#partners" data-goto="company">For companies</a>
+    <a class="btn gold" data-link="whatsapp" href="#">Join on WhatsApp</a>
+  </nav>
+</header>
+<main id="main">
+<section id="hero">
+  <canvas id="hall" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1>Get 30 seconds on stage</h1>
+    <p>There are 6,000 seats in this hall, one for every InteractUp member. Take a topic, speak, and watch the crowd react to your voice.</p>
+  </div>
+  <div id="booth" data-state="idle">
+    <div class="top"><span>Your topic</span><span class="langs" role="group" aria-label="Topic language"><button data-lang="en">English</button><button data-lang="hi" lang="hi">हिन्दी</button></span></div>
+    <p id="topic">Should attendance be optional in college?</p>
+    <div id="idle">
+      <div class="row"><button class="btn dark" id="mic">Speak with my mic</button><button class="btn line" id="shuffle">New topic</button></div>
+      <p class="small">Your voice is measured on this device and never recorded or uploaded. <button class="text" id="timer">Use only a timer</button></p>
+      <p id="note" role="alert"></p>
+    </div>
+    <div id="busy" hidden>
+      <div class="live"><span id="clock">3</span><span id="say" role="status">Get ready</span></div>
+      <div id="meter"><i></i></div>
+      <button class="btn line" id="stop">Cancel</button>
+    </div>
+    <div id="result" hidden></div>
+    <div id="runs" hidden><span id="runcount"></span><span id="runbars"></span><button class="text" id="forget">Clear</button></div>
+  </div>
+</section>
+
+<section class="facts" aria-label="InteractUp in numbers">
+  <dl><div><dd>6,000+</dd><dt>community members</dt></div><div><dd>45+</dd><dt>campuses</dt></div><div><dd>120+</dd><dt>speaking and debate showcases</dt></div></dl>
+  <p class="small">Figures as published by InteractUp in December 2026.</p>
+</section>
+
+<section id="circles" class="band">
+  <h2>Three answers, one place to start</h2>
+  <p class="lead">InteractUp runs 13 programmes. You only need the right first one.</p>
+  <div class="quizbox"><form id="quiz"></form><div id="match" aria-live="polite"></div></div>
+  <div class="allhead"><h3>All 13 programmes</h3><div id="filter" role="group" aria-label="Filter programmes"></div></div>
+  <ul id="all"></ul>
+</section>
+
+<section id="compete" class="band">
+  <h2>Open competitions</h2>
+  <p class="lead">Listed on interactup.in in December 2026. Check dates and rules there before you enter.</p>
+  <ul id="events"></ul>
+  <div><a class="btn dark" data-link="site" href="#">See dates and register</a></div>
+</section>
+
+<section id="partners" class="band">
+  <h2>Work with InteractUp</h2>
+  <div class="modes" role="group" aria-label="Who are you writing as?"><button class="tab" data-mode="college">I'm from a college</button><button class="tab" data-mode="company">I'm from a company</button></div>
+  <div class="desk"><form id="partner" onsubmit="return false"></form>
+    <div class="paper"><label for="letter">Your letter</label><textarea id="letter" spellcheck="false"></textarea>
+      <div class="row"><button class="btn dark" id="copy">Copy letter</button><button class="btn line" id="share">Share on WhatsApp</button></div>
+      <p class="small" id="told" role="status"></p><p class="small">Nothing is sent from this page. You choose who gets the letter.</p></div></div>
+</section>
+
+<section id="faq" class="band">
+  <h2>Before you join</h2>
+  <div>
+    <details open><summary>Does it cost anything?</summary><p>InteractUp describes its community as free. One programme, LinkedIn personal branding, is listed as paid, so it is marked that way here.</p></details>
+    <details><summary>I get nervous in front of people. Where do I begin?</summary><p>Use the booth above until 30 seconds feels short. Then join a weekly fluency batch, where groups are small, before you try a debate.</p></details>
+    <details><summary>Can working professionals join?</summary><p>Yes. InteractUp is open to students in every discipline, working professionals and founders, and it runs a separate network for professionals.</p></details>
+    <details><summary>What happens to my voice in the booth?</summary><p>Your browser measures loudness 20 times a second to find pauses. The sound itself is never saved or sent. Only your scores are kept, on this device, until you clear them.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="big">The mic is still on.</p>
+  <div class="row"><a class="btn gold" href="#hero">Back to the stage</a><a class="btn ghost" data-link="whatsapp" href="#">WhatsApp community</a></div>
+  <p><a data-link="site" href="#">interactup.in</a> <a data-link="linkedin" href="#">LinkedIn</a> <a data-link="instagram" href="#">Instagram</a></p>
+  <p class="small">Designed and built by Krish Sharma, with AI assistance, for InteractUp Nexus. This is a competition entry, not InteractUp's official website.</p>
+</footer>
+<noscript><p class="concept">Turn on JavaScript to use the speaking booth and the programme finder. You can still reach InteractUp at interactup.in.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
